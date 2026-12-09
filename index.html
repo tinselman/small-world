@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3">
-  <script type="module" crossorigin src="./assets/index-C_HfpxTA.js"></script>
+  <script type="module" crossorigin src="./assets/index-4SX5ljq-.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D38dBFTq.css">
 </head>
 <body>
@@ -36,5 +36,26 @@
   <h1>SMALL WORLD</h1>
   <p>Drag to turn the planet &nbsp;·&nbsp; click where you want to land</p>
 </div>
+<script>
+/* (the film — ?film: a scene plays itself for a screen recording, src/film/) the page gets a storage of its own, gone
+   when the page goes: nothing is read from or written to the player's own saved game. If the browser won't allow
+   it, the film doesn't start (main.ts FILM). */
+if (/[?&]film(=|&|$)/.test(location.search)) {
+  (function () {
+    var m = {};
+    var has = function (k) { return Object.prototype.hasOwnProperty.call(m, k); };
+    var S = {
+      getItem: function (k) { return has(k) ? m[k] : null; },
+      setItem: function (k, v) { m[k] = String(v); },
+      removeItem: function (k) { delete m[k]; },
+      clear: function () { m = {}; },
+      key: function (i) { var ks = Object.keys(m); return i < ks.length ? ks[i] : null; },
+      get length() { return Object.keys(m).length; }
+    };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return S; } }); } catch (e) { /* refused */ }
+    window.__filmSafe = window.localStorage === S;
+  })();
+}
+</script>
 </body>
 </html>
